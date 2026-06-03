@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ESP32 LED</title>
+</head>
+<body>
+
+<h1>Contrôle de la LED</h1>
+
+<button onclick="setLed(1)">ALLUMER</button>
+<button onclick="setLed(0)">ÉTEINDRE</button>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDXzGe3cYWlP6bxqcaeGCwp9BmYHx8zjjo",
+  authDomain: "esp32-led1-389a5.firebaseapp.com",
+  databaseURL: "https://esp32-led1-389a5-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "esp32-led1-389a5",
+  storageBucket: "esp32-led1-389a5.firebasestorage.app",
+  messagingSenderId: "303223196601",
+  appId: "1:303223196601:web:8871f4826055c6c5508468"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+window.setLed = function(value) {
+  set(ref(db, "led"), value);
+};
+
+</script>
+
+</body>
+</html>
